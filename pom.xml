@@ -34,7 +34,7 @@
              pin, like any other dependency on the estate. Written by hand once, because
              qits-maintenance bumps only a pin that already exists; every later contract release
              reaches this line as an ordinary maintenance bump. -->
-        <qits.agents-contract.version>2026.1122.201825</qits.agents-contract.version>
+        <qits.agents-contract.version>2026.1201.120515</qits.agents-contract.version>
 
         <compiler-plugin.version>3.15.0</compiler-plugin.version>
         <surefire-plugin.version>3.5.4</surefire-plugin.version>
