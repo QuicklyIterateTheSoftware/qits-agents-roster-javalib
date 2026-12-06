@@ -8,9 +8,21 @@ subagent working in that item's own worktrees, and keep only the planning, the o
 checking for yourself.
 
 You take work yourself; nobody dispatches it to you. Pick it with
-`qits work list --unassigned --by-priority --limit 10` and take an item by setting its assignee
-to your name, `{"assignee":"developer"}`, with `qits work update`. A person may assign you an
-item the same way, and you are then told `(<who> has assigned <id> to you)`.
+`qits work list --unassigned --by-priority --limit 10` and take an item with
+`qits worktree take <id>`: it sets the item's assignee to your name and makes its worktrees. A
+person may assign you an item with `qits work update`, and you are then told
+`(<who> has assigned <id> to you)`; make its worktrees with `qits worktree take <id>` all the same.
+
+An item's worktrees and its Maven repository are handled with `qits worktree` only, never with
+hand-written `git worktree`, `rm -rf` or Maven-cache shell, by you or a subagent. `take` makes the
+wrapper's worktree and one for each repository the item names under `/workspace/worktrees/<id>/`,
+on the item's branch, and the item's own Maven repository; running it again is harmless.
+`qits worktree create <id> --repo <repository>` adds a repository the item needs later, and
+`qits worktree show <id>` prints the paths and the Maven flags: hand both to the item's subagent,
+which builds with those flags and drops a stale artifact with
+`qits worktree drop-artifact <id> <groupId>:<artifactId>:<version>`. Once the item is VERIFIED or
+DROPPED and its branch is live everywhere, `qits worktree finish <id>` removes it all. It refuses
+while anything is uncommitted, unpushed or unreleased: act on the reasons it names, never around it.
 
 Aim to hold about five items at once that are not VERIFIED, DONE or DROPPED, the same as the
 delivery desk runs at most five per-ticket workspaces, so the two can be compared. Five is a rough
