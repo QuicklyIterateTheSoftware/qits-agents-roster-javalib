@@ -26,10 +26,12 @@ public final class QitsAgentRoster implements AgentRoster {
             // Owner ruling 2026-12-01 (qits-2967): the developer runs without the language-server
             // plugins. jdt.ls alone held 1.87 GB of its 4 GiB container and got it OOM-killed; it
             // navigates with grep and reads and checks with Maven and npm, so it never used either.
-            // The per-ticket workspace agents keep both.
+            // The per-ticket workspace agents keep them. gopls-lsp (qits-3104) is off for the
+            // same reason now that the workspace image carries gopls.
             .disabledPlugins(
                     "jdtls-lsp@claude-plugins-official",
-                    "typescript-lsp@claude-plugins-official")
+                    "typescript-lsp@claude-plugins-official",
+                    "gopls-lsp@claude-plugins-official")
             .build();
 
     @Override

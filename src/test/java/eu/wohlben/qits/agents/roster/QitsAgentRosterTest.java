@@ -42,7 +42,8 @@ class QitsAgentRosterTest {
     @Test
     void developerRunsWithoutTheLanguageServerPlugins() {
         AgentDeclaration developer = new QitsAgentRoster().agents().get(0);
-        assertEquals(List.of("jdtls-lsp@claude-plugins-official", "typescript-lsp@claude-plugins-official"),
+        assertEquals(List.of("jdtls-lsp@claude-plugins-official", "typescript-lsp@claude-plugins-official",
+                        "gopls-lsp@claude-plugins-official"),
                 developer.disabledPlugins());
     }
 }
