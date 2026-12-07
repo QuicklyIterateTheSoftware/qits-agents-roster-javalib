@@ -4,6 +4,7 @@
 version: 1
 
 repository:
+  archived: true
   main-branch: main
   # What kind of component this is; qits reads it from here, never from the name.
   archetype: LIBRARY
